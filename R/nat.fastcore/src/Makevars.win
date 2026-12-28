@@ -3,7 +3,8 @@ TARGET = $(subst 64,x86_64,$(subst 32,i686,$(WIN)))-pc-windows-gnu
 TARGET_DIR = ./rust/target
 LIBDIR = $(TARGET_DIR)/$(TARGET)/release
 STATLIB = $(LIBDIR)/libnat_fastcore.a
-PKG_LIBS = -L$(LIBDIR) -lnat_fastcore -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll
+# synchronization is needed by the standard library of Rust 1.100 and later
+PKG_LIBS = -L$(LIBDIR) -lnat_fastcore -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lsynchronization
 
 all: C_clean
 
